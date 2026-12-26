@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 344px;
+  background: #ffffff;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+}
+
+.app {
+  padding: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff2442;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff0f2;
+  color: #ff2442;
+  font-weight: 500;
+}
+
+.card {
+  background: #f8f9fb;
+  border: 1px solid #eceef2;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sub-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eaecef;
+}
+
+.row-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #222222;
+}
+
+.row-desc {
+  font-size: 11px;
+  color: #777777;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #d5d8de;
+  border-radius: 999px;
+  transition: 0.2s;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.switch input:checked + .slider {
+  background: #ff2442;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+.autoload-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.num-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #666666;
+}
+
+.num-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 6px;
+  padding: 0 6px;
+  height: 28px;
+}
+
+.num-input-wrap:focus-within {
+  border-color: #ff2442;
+}
+
+.num-input-wrap input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 12px;
+  color: #222222;
+  min-width: 0;
+}
+
+.num-input-wrap em {
+  font-style: normal;
+  font-size: 11px;
+  color: #999999;
+}
+
+.region-block {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eaecef;
+}
+
+.region-label {
+  font-size: 12px;
+  color: #444444;
+  margin-bottom: 6px;
+}
+
+.region-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.region-input-row input {
+  flex: 1;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid #dcdfe6;
+  background: #ffffff;
+  color: #222222;
+  font-size: 12px;
+  outline: none;
+}
+
+.region-input-row input:focus {
+  border-color: #ff2442;
+}
+
+.btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #dcdfe6;
+  background: #ffffff;
+  color: #444444;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f2f3f5;
+}
+
+.btn-primary {
+  background: #ff2442;
+  border-color: #ff2442;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #e61e3a;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.tags:empty {
+  display: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff0f2;
+  border: 1px solid #ffb8c2;
+  color: #ff2442;
+  font-size: 11px;
+}
+
+.tag-remove {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.quick-title {
+  font-size: 11px;
+  color: #888888;
+  margin: 9px 0 6px;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.chip {
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid #e2e5ec;
+  background: #ffffff;
+  color: #444444;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: #ffb8c2;
+  color: #ff2442;
+}
+
+.chip.active {
+  background: #ff2442;
+  border-color: #ff2442;
+  color: #ffffff;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #999999;
+  padding-top: 2px;
+}

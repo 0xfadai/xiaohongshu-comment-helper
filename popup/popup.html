@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小红书评论区IP筛选与采集助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <span class="dot"></span>
+        <h1>小红书评论筛选采集</h1>
+      </div>
+      <span class="badge">v1.0</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">显示页面悬浮按钮</div>
+          <div class="row-desc">在小红书页面右侧显示悬浮球，点开即可筛选与采集评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showFloatingButton" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">只显示主评论</div>
+          <div class="row-desc">仅展示一级主评论，过滤二级回复</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="onlyMainComments" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">同步隐藏原网页评论</div>
+          <div class="row-desc">开启后，原网页评论区也会同步只保留筛选命中的评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="syncHidePageComments" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">筛选时自动补页加载</div>
+          <div class="row-desc">默认关闭；勾选后命中不足时自动下拉加载后续评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoLoadMore" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="autoload-grid">
+        <label class="num-field">
+          <span>单批补页</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadMaxRounds" min="1" max="50" step="1" />
+            <em>页</em>
+          </div>
+        </label>
+        <label class="num-field">
+          <span>命中停止</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadTargetVisible" min="1" max="200" step="1" />
+            <em>条</em>
+          </div>
+        </label>
+        <label class="num-field">
+          <span>补页间隔</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadIntervalSec" min="0.5" max="15" step="0.1" />
+            <em>秒</em>
+          </div>
+        </label>
+      </div>
+
+      <div class="region-block">
+        <div class="region-label">默认筛选地区（支持多选，留空为全部）</div>
+        <div class="region-input-row">
+          <input type="text" id="regionInput" placeholder="输入地区，如：广东 浙江" />
+          <button id="addRegionBtn" class="btn btn-primary">添加</button>
+          <button id="clearRegionBtn" class="btn">清空</button>
+        </div>
+        <div id="selectedTags" class="tags"></div>
+        <div class="quick-title">常用地区快选：</div>
+        <div id="quickRegions" class="chip-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="statusText">设置将自动同步到已打开的小红书页面</span>
+    </footer>
+  </div>
+
+  <script src="../src/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "小红书评论区IP筛选与采集助手",
+  "version": "1.0.0",
+  "description": "小红书网页版悬浮采集与评论区IP属地筛选插件：展示头像、昵称、IP、评论内容，点击直达用户主页，支持多选地区筛选、只看主评论、可控自动补页与导出CSV。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "https://xiaohongshu.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "小红书评论区IP筛选与采集助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.xiaohongshu.com/*",
+        "https://xiaohongshu.com/*"
+      ],
+      "js": [
+        "src/common.js",
+        "src/comment-collector.js",
+        "src/panel-ui.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
